@@ -1,4 +1,8 @@
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Banamood</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -235,23 +239,21 @@ section { padding-block: 3rem; }
 .kcard strong { font-family: var(--font-display); font-size: 1.05rem; }
 
 /* Varian */
-.kemasan {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin: 1.25rem 0 1.5rem;
+.vk-grup { margin-top: 1.75rem; }
+.vk-grup h3 { margin-bottom: .75rem; }
+.vk-grid { display: grid; gap: 12px; }
+.vk-pik { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vk-ban { grid-template-columns: minmax(0, 1fr); }
+.vk-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px;
 }
-.kemasan figure { margin: 0; min-width: 0; }
-.kemasan img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.kemasan figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); text-align: center; }
+.vk-card img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.vk-pik img { aspect-ratio: 3 / 4; object-fit: cover; }
+.vk-pik .vk-detail { min-height: 2.8em; }
+.vk-detail { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.vk-rasa { font-family: var(--font-display); font-size: 1rem; }
+.vk-harga { font-weight: 600; color: var(--cocoa); }
 .varian {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -324,6 +326,8 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; }
   * { scroll-behavior: auto !important; }
 }
 </style>
+</head>
+<body>
 
 <header class="hero">
   <div class="wrap">
@@ -387,54 +391,54 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; }
   <section id="varian">
     <div class="wrap">
       <h2>Varian rasa</h2>
-      <p class="muted">Dua produk, enam varian. Pikuryes 80 g per kemasan, Banabar 25 g per batang.</p>
-      <div class="kemasan">
-        <figure>
-          <img src="banabar-kemasan.png" alt="Banabar by Banamood dalam tiga varian: Kering/Renyah, Chewy, dan Kontrol" loading="lazy">
-          <figcaption>Banabar, snack bar pisang</figcaption>
-        </figure>
-        <figure>
-          <img src="pikuryes-kemasan.png" alt="Pikuryes by Banamood dalam tiga varian: Original, Coklat, dan Matcha" loading="lazy">
-          <figcaption>Pikuryes, keripik pisang</figcaption>
-        </figure>
+      <p class="muted">Dua produk, enam varian.</p>
+
+      <div class="vk-grup">
+        <h3>Pikuryes</h3>
+        <div class="vk-grid vk-pik">
+          <article class="vk-card">
+            <img src="pikuryes-original.png" alt="Pikuryes Original" loading="lazy">
+            <span class="vk-detail">Keripik pisang · 80 g</span>
+            <strong class="vk-rasa">Original</strong>
+            <span class="vk-harga">Rp10.000</span>
+          </article>
+          <article class="vk-card">
+            <img src="pikuryes-coklat.png" alt="Pikuryes Coklat" loading="lazy">
+            <span class="vk-detail">Keripik pisang · 80 g</span>
+            <strong class="vk-rasa">Coklat</strong>
+            <span class="vk-harga">Rp10.000</span>
+          </article>
+          <article class="vk-card">
+            <img src="pikuryes-matcha.png" alt="Pikuryes Matcha" loading="lazy">
+            <span class="vk-detail">Keripik pisang · 80 g</span>
+            <strong class="vk-rasa">Matcha</strong>
+            <span class="vk-harga">Rp10.000</span>
+          </article>
+        </div>
       </div>
-      <div class="varian">
-        <article class="vcard">
-          <div class="prod">Pikuryes</div>
-          <h3 style="margin-top:6px">Original</h3>
-          <p class="muted">Keripik pisang gurih dengan rasa pisang yang terasa.</p>
-          <p class="price">Rp10.000</p>
-        </article>
-        <article class="vcard">
-          <div class="prod">Pikuryes</div>
-          <h3 style="margin-top:6px">Coklat</h3>
-          <p class="muted">Keripik pisang dengan lapisan cokelat yang manis.</p>
-          <p class="price">Rp10.000</p>
-        </article>
-        <article class="vcard">
-          <div class="prod">Pikuryes</div>
-          <h3 style="margin-top:6px">Matcha</h3>
-          <p class="muted">Keripik pisang dengan rasa matcha yang berbeda.</p>
-          <p class="price">Rp10.000</p>
-        </article>
-        <article class="vcard">
-          <div class="prod">Banabar</div>
-          <h3 style="margin-top:6px">Kering / Renyah</h3>
-          <p class="muted">Renyah dan ringan, cocok untuk sarapan cepat.</p>
-          <p class="price">Rp5.000</p>
-        </article>
-        <article class="vcard">
-          <div class="prod">Banabar</div>
-          <h3 style="margin-top:6px">Chewy</h3>
-          <p class="muted">Teksturnya kenyal dan memuaskan untuk ngemil.</p>
-          <p class="price">Rp5.000</p>
-        </article>
-        <article class="vcard">
-          <div class="prod">Banabar</div>
-          <h3 style="margin-top:6px">Kontrol</h3>
-          <p class="muted">Pilihan seimbang dan klasik, dengan bahan alami.</p>
-          <p class="price">Rp5.000</p>
-        </article>
+
+      <div class="vk-grup">
+        <h3>Banabar</h3>
+        <div class="vk-grid vk-ban">
+          <article class="vk-card">
+            <img src="banabar-kering.png" alt="Banabar Kering / Renyah" loading="lazy">
+            <span class="vk-detail">Snack bar pisang · 25 g per batang</span>
+            <strong class="vk-rasa">Kering / Renyah</strong>
+            <span class="vk-harga">Rp5.000</span>
+          </article>
+          <article class="vk-card">
+            <img src="banabar-chewy.png" alt="Banabar Chewy" loading="lazy">
+            <span class="vk-detail">Snack bar pisang · 25 g per batang</span>
+            <strong class="vk-rasa">Chewy</strong>
+            <span class="vk-harga">Rp5.000</span>
+          </article>
+          <article class="vk-card">
+            <img src="banabar-kontrol.png" alt="Banabar Kontrol" loading="lazy">
+            <span class="vk-detail">Snack bar pisang · 25 g per batang</span>
+            <strong class="vk-rasa">Kontrol</strong>
+            <span class="vk-harga">Rp5.000</span>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -847,3 +851,6 @@ formSaran.addEventListener('submit', async (e) => {
   tampilkanTerima(urlWa);
 });
 </script>
+
+</body>
+</html>
