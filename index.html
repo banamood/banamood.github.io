@@ -285,7 +285,7 @@ section { padding-block: 3rem; }
   gap: 16px;
 }
 .kontak .nomor { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.kontak .btn { border-color: var(--cocoa); color: var(--fg); }
+.kontak .btn:not(.solid) { border-color: var(--cocoa); color: var(--fg); }
 
 /* Kirim saran */
 .saran-card {
@@ -470,7 +470,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; }
           <div class="nomor" id="nomor">0895 1834 8322</div>
           <p class="small muted" style="margin-top:6px">WhatsApp Business · Area penjualan: Pontianak</p>
           <p class="small muted">Instagram: <a href="https://instagram.com/banamood" target="_blank" rel="noopener" style="color:inherit;font-weight:600">@banamood</a></p>
-          <p class="small muted">Jam layanan: [isi jam layanan]</p>
+          <p class="small muted">Jam layanan: 07.00 – 22.00 WIB</p>
         </div>
         <div class="actions">
           <a class="btn solid" href="https://wa.me/6289518348322" target="_blank" rel="noopener">Chat WhatsApp</a>
@@ -691,7 +691,7 @@ function renderKoleksi() {
     const got = koleksi.has(m.id);
     return `<div class="kcard${got ? '' : ' locked'}">
       <div class="kmaskot">${maskot(m)}</div>
-      <strong>${m.nama}</strong>
+      <strong>${got ? m.nama : '???'}</strong>
       <span class="small muted">${got ? 'Sudah didapat' : 'Belum didapat'}</span>
     </div>`;
   }).join('');
